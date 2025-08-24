@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction</title>
+    <style>
+       body {
+            font-family: Arial, sans-serif;
+            background: url("{{ url_for('static', filename='heart.png') }}") no-repeat center center fixed;
+            background-size: 100% 100%;
+            background-position: center;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 140vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Heart Disease Prediction</h2>
+        <form action="/predict" method="post">
+            <label>Age:</label><input type="number" name="Age" required>
+            <label>Sex:</label>
+            <select name="Sex" required>
+                <option value="">Select</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+            </select>
+            <label>Chest Pain Type:</label>
+            <select name="ChestPainType" required>
+                <option value="">Select</option>
+                <option value="ATA">ATA</option>
+                <option value="NAP">NAP</option>
+                <option value="ASY">ASY</option>
+                <option value="TA">TA</option>
+            </select>
+            <label>Resting BP:</label><input type="number" name="RestingBP" required>
+            <label>Cholesterol:</label><input type="number" name="Cholesterol" required>
+            <label>FastingBS:</label><input type="number" name="FastingBS" required>
+            <label>Resting ECG:</label>
+            <select name="RestingECG" required>
+                <option value="">Select</option>
+                <option value="Normal">Normal</option>
+                <option value="ST">ST</option>
+                <option value="LVH">LVH</option>
+            </select>
+            <label>MaxHR:</label><input type="number" name="MaxHR" required>
+            <label>Exercise Angina:</label>
+            <select name="ExerciseAngina" required>
+                <option value="">Select</option>
+                <option value="N">No</option>
+                <option value="Y">Yes</option>
+            </select>
+            <label>Oldpeak:</label><input type="number" step="0.1" name="Oldpeak" required>
+            <label>ST Slope:</label>
+            <select name="ST_Slope" required>
+                <option value="">Select</option>
+                <option value="Up">Up</option>
+                <option value="Flat">Flat</option>
+                <option value="Down">Down</option>
+            </select>
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+</body>
+</html>
